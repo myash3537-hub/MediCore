@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 
+import { saveScrollPosition } from "@/components/providers/scroll-restoration";
 import { toggleLowStockAlertAction } from "@/lib/actions/pharmacy";
 
 export function LowStockToggle({
@@ -24,6 +25,7 @@ export function LowStockToggle({
         onChange={(event) => {
           const nextEnabled = event.target.checked;
           startTransition(async () => {
+            saveScrollPosition();
             await toggleLowStockAlertAction(medicineId, nextEnabled);
             router.refresh();
           });

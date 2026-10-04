@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
+import { saveScrollPosition } from "@/components/providers/scroll-restoration";
 import { createBrowserClient } from "@/lib/supabase/client";
 
 const watchedTables = [
@@ -23,6 +24,18 @@ export function RealtimeRefresh() {
   useEffect(() => {
     const supabase = createBrowserClient();
     const channel = supabase.channel("medicore-live-sync");
+    let refreshTimer: number | undefined;
+
+    const scheduleRefresh = () => {
+      saveScrollPosition();
+      window.clearTimeout(refreshTimer);
+
+      refreshTimer = window.setTimeout(() => {
+        if (document.visibilityState === "visible") {
+          router.refresh();
+        }
+      }, 800);
+    };
 
     watchedTables.forEach((table) => {
       channel.on(
@@ -32,15 +45,14 @@ export function RealtimeRefresh() {
           schema: "public",
           table
         },
-        () => {
-          router.refresh();
-        }
+        scheduleRefresh
       );
     });
 
     channel.subscribe();
 
     return () => {
+      window.clearTimeout(refreshTimer);
       supabase.removeChannel(channel);
     };
   }, [router]);
