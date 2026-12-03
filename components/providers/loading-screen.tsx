@@ -29,7 +29,7 @@ export function LoadingScreen() {
     };
 
     const onClick = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const target = event.target;
       if (!(target instanceof Element)) return;
       const link = target.closest("a[href]");
@@ -43,7 +43,7 @@ export function LoadingScreen() {
 
     const onSubmit = (event: SubmitEvent) => {
       const form = event.target;
-      if (!(form instanceof HTMLFormElement) || (form.method || "get").toLowerCase() === "get") return;
+      if (!(form instanceof HTMLFormElement) || form.getAttribute("method")?.toLowerCase() === "get") return;
       saveScrollPosition();
       start();
     };
