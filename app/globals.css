@@ -96,20 +96,81 @@ textarea {
 }
 
 @keyframes loading-progress {
-  0% { transform: translateX(-110%) scaleX(0.45); }
-  55% { transform: translateX(20%) scaleX(0.8); }
-  100% { transform: translateX(150%) scaleX(0.55); }
+  0% { transform: translateX(-125%); }
+  100% { transform: translateX(260%); }
 }
 
 .loading-progress {
-  transform-origin: left;
-  animation: loading-progress 1.25s ease-in-out infinite;
+  animation: loading-progress 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.loading-backdrop {
+  background: rgba(7, 24, 27, 0.24);
+  backdrop-filter: blur(9px) saturate(125%);
+  -webkit-backdrop-filter: blur(9px) saturate(125%);
+  animation: loading-fade-in 180ms ease-out both;
+}
+
+.loading-card {
+  background: rgba(247, 252, 250, 0.76);
+  backdrop-filter: blur(28px) saturate(145%);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  box-shadow: 0 32px 100px rgba(6, 25, 29, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  animation: loading-card-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.loading-card-glow {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(32, 166, 99, 0.16), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(38, 158, 162, 0.1), transparent 48%);
+}
+
+.loading-orbit {
+  animation: loading-orbit 2.2s linear infinite;
+}
+
+.loading-orbit::after {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #20a663;
+  box-shadow: 0 0 12px rgba(32, 166, 99, 0.85);
+  content: "";
+}
+
+.loading-orbit-delayed {
+  animation-direction: reverse;
+  animation-duration: 3s;
+}
+
+@keyframes loading-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loading-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes loading-card-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .loading-backdrop,
+  .loading-card,
+  .loading-orbit {
+    animation: none;
+  }
+
   .loading-progress {
     animation: none;
-    width: 100%;
+    width: 42%;
   }
 }
 
