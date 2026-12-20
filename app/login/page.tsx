@@ -14,6 +14,25 @@ export default async function LoginPage({
     error?: string;
   };
 }) {
+  if (
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    !process.env.SUPABASE_SERVICE_ROLE_KEY
+  ) {
+    return (
+      <main className="flex min-h-screen items-center justify-center px-6 py-10">
+        <section className="w-full max-w-xl space-y-4 rounded-3xl border border-slate-200 bg-white p-8 shadow-soft">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-700">Setup required</p>
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-slate-950">Connect Supabase to continue</h1>
+          <p className="text-base leading-7 text-slate-600">
+            This preview needs its Supabase project URL, anon key, and service-role key before sign-in and pharmacy data can load.
+            Add those values to this Vercel project&apos;s environment variables, then reload the preview.
+          </p>
+        </section>
+      </main>
+    );
+  }
+
   const supabase = createClient();
   const {
     data: { session }
